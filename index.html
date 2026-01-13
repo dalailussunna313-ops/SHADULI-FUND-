@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>DSSA RAMADAN MAJLIS</title>
+    
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #1A237E;
+            --primary-dark: #0D134B;
+            --accent: #FFD700;
+            --bg: #F5F7FA;
+            --white: #FFFFFF;
+            --success: #10B981;
+            --danger: #EF4444;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; outline: none; }
+        body { font-family: 'Outfit', 'Noto Sans Malayalam', sans-serif; background: var(--bg); margin: 0; color: #333; padding-bottom: 80px; }
+
+        /* --- HEADER & HERO --- */
+        header {
+            background: linear-gradient(160deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white; padding: 25px 20px 70px;
+            border-bottom-left-radius: 40px; border-bottom-right-radius: 40px;
+            text-align: center; position: relative; overflow: hidden;
+            box-shadow: 0 10px 30px rgba(26, 35, 126, 0.4);
+        }
+
+        .staff-lock {
+            position: absolute; top: 20px; right: 20px;
+            background: rgba(255,255,255,0.15); padding: 6px 12px;
+            border-radius: 20px; font-size: 11px; cursor: pointer;
+            border: 1px solid rgba(255,255,255,0.2); z-index: 10;
+        }
+
+        .quote { font-size: 13px; font-style: italic; color: var(--accent); margin-bottom: 8px; opacity: 0.9; }
+        .main-title { font-size: 24px; font-weight: 800; margin: 5px 0; line-height: 1.4; text-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+        .location-badge {
+            background: rgba(255,255,255,0.1); padding: 6px 15px; border-radius: 20px;
+            font-size: 13px; margin-top: 10px; display: inline-flex; align-items: center; gap: 6px;
+            border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(5px);
+        }
+        .hero-desc { font-size: 12px; line-height: 1.6; opacity: 0.9; margin-top: 15px; padding: 0 10px; color: rgba(255,255,255,0.9); }
+
+        /* --- INFO CARD --- */
+        .info-card {
+            background: white; width: 90%; margin: -40px auto 20px;
+            border-radius: 24px; padding: 25px; text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08); position: relative; z-index: 5;
+        }
+        .tags-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 20px; }
+        .tag { background: #EEF2FF; color: var(--primary); padding: 6px 12px; border-radius: 8px; font-size: 11px; font-weight: 700; }
+        .leaders-section { background: #FAFAFA; border: 1px dashed #CBD5E1; padding: 15px; border-radius: 15px; }
+        .lead-name { font-size: 14px; font-weight: 700; color: #334155; display: block; margin-bottom: 3px; }
+
+        /* --- STATS & BUTTONS --- */
+        .stats-box { text-align: center; padding: 0 20px; }
+        .amt-display { font-size: 40px; font-weight: 800; color: var(--primary); margin: 5px 0; }
+        .count-badge { background: #E0E7FF; color: var(--primary); padding: 5px 12px; border-radius: 12px; font-size: 12px; font-weight: 600; }
+
+        .btn-main {
+            background: linear-gradient(135deg, #FFD700 0%, #F59E0B 100%); color: var(--primary-dark); width: 100%; padding: 16px;
+            border-radius: 16px; border: none; font-size: 16px; font-weight: 800; cursor: pointer;
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.4); margin-top: 20px; display: flex; align-items: center; justify-content: center; gap: 10px;
+        }
+
+        /* --- RANKING --- */
+        .rank-row { background: white; padding: 12px 15px; border-radius: 14px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.03); border: 1px solid #F1F5F9; }
+        .rank-1 { background: #FFFBEB; border: 1px solid #FCD34D; }
+        .rank-icon { width: 30px; text-align: center; font-weight: bold; }
+        
+        .footer { text-align: center; margin-top: 40px; padding: 20px; color: #64748B; font-size: 12px; line-height: 1.6; }
+
+        /* --- STAFF DASHBOARD --- */
+        #staffView { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #F8FAFC; z-index: 100; overflow-y: auto; padding-bottom: 80px; }
+        .staff-nav { background: white; padding: 15px 20px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 50; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        /* 🏆 TOP PERFORMER CARD */
+        .top-hero {
+            background: white; margin: 20px; padding: 25px; border-radius: 20px;
+            text-align: center; border: 2px solid #FFFBEB;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05); position: relative; overflow: hidden;
+        }
+        .top-hero::before { content:''; position:absolute; top:0; left:0; width:100%; height:5px; background:var(--accent); }
+        .crown-anim { font-size: 32px; color: var(--accent); margin-bottom: 10px; display: block; animation: bounce 2s infinite; }
+        .top-label { font-size: 10px; font-weight: 700; color: #94A3B8; letter-spacing: 2px; text-transform: uppercase; }
+        .top-name { font-size: 22px; font-weight: 800; color: var(--primary); margin: 5px 0; }
+        .top-val { font-size: 26px; font-weight: 800; color: var(--accent); }
+
+        .bal-card { background: var(--primary); color: white; margin: 0 20px 20px; padding: 20px; border-radius: 20px; text-align: center; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+        .bal-val { font-size: 16px; font-weight: 700; margin-top: 5px; }
+
+        .tabs { display: flex; gap: 10px; padding: 0 20px 15px; overflow-x: auto; scrollbar-width: none; }
+        .tab-btn { padding: 10px 15px; background: white; border: 1px solid #E2E8F0; border-radius: 10px; font-weight: 600; color: #64748B; white-space: nowrap; }
+        .tab-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        .form-area { padding: 0 20px; display: none; animation: fadeIn 0.3s; }
+        .form-area.show { display: block; }
+        .inp { width: 100%; padding: 14px; border: 1px solid #CBD5E1; border-radius: 10px; margin-bottom: 12px; outline: none; background: white; font-size: 16px; }
+
+        /* Calculator Button */
+        .calc-wrapper { position: relative; }
+        .calc-btn-icon { position: absolute; right: 8px; top: 8px; width: 40px; height: 40px; background: #E0E7FF; color: var(--primary); border-radius: 8px; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px; }
+
+        /* Calculator Modal */
+        #calcModal { position: fixed; bottom: -100%; left: 0; width: 100%; background: white; border-top-left-radius: 25px; border-top-right-radius: 25px; padding: 20px; box-shadow: 0 -10px 50px rgba(0,0,0,0.2); z-index: 200; transition: bottom 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        #calcModal.open { bottom: 0; }
+        .calc-screen { width: 100%; padding: 20px; background: #F1F5F9; border-radius: 15px; font-size: 32px; text-align: right; font-weight: 700; margin-bottom: 15px; }
+        .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+        .c-btn { padding: 15px; background: #F8FAFC; border-radius: 12px; font-size: 20px; font-weight: 600; text-align: center; }
+        .c-op { background: #FFF7ED; color: #EA580C; }
+        .c-eq { background: var(--primary); color: white; grid-column: span 2; }
+
+        /* Modals */
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 200; display: none; align-items: center; justify-content: center; backdrop-filter: blur(5px); }
+        .modal-box { background: white; width: 90%; max-width: 380px; border-radius: 24px; padding: 25px; position: relative; max-height: 90vh; overflow-y: auto; text-align: center; }
+        
+        .qr-container { background: #F8FAFC; padding: 20px; border-radius: 15px; margin: 15px 0; border: 2px dashed #CBD5E1; }
+        .qr-img { width: 180px; height: 180px; object-fit: contain; mix-blend-mode: multiply; }
+        
+        .step-hidden { display: none; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    </style>
+</head>
+<body>
+
+    <div id="publicView">
+        <header>
+            <div class="staff-lock" onclick="openModal('loginModal')"><i class="fas fa-lock"></i> STAFF</div>
+            <div class="quote">"വിശുദ്ധ രാവിൽ വിജയത്തിനായി.."</div>
+            <h1 class="main-title">റമളാൻ 29-ാം രാവിൽ<br>ശാദുലി മജ്ലിസും ആത്മീയ സമ്മേളനവും</h1>
+            <div class="location-badge"><i class="fas fa-map-pin" style="color:var(--accent)"></i> തഖ്‌ വ ജുമാ മസ്‌ജിദ് ആയിരൂർ</div>
+            <p class="hero-desc">പുണ്യങ്ങളുടെ പെരുമഴക്കാലമായ വിശുദ്ധ റമളാനിൽ ലൈലത്തുൽ ഖദ്‌റിനെ പ്രതീക്ഷിക്കുന്ന റമളാൻ 29-ാം രാവിൽ ആത്മീയ അനുഭൂതിയുടെ മധു നുകരുവാൻ നിദ്രയെ മറന്നുകൊണ്ട് നമുക്ക് സംഗമിക്കാം.</p>
+        </header>
+
+        <div class="info-card">
+            <div class="tags-container">
+                <span class="tag">ശാദുലി മജ്‌ലിസ്</span><span class="tag">ദിക്ർ ഹൽഖ</span><span class="tag">നസീഹത്ത്</span>
+                <span class="tag">ഖുതുബിയ്യത്ത്</span><span class="tag">പ്രാർത്ഥന</span><span class="tag">ഇഫ്‌താർ</span>
+            </div>
+            <div class="leaders-section">
+                <div style="font-size:10px; color:#64748B; margin-bottom:5px;">നേതൃത്വം</div>
+                <span class="lead-name">അബ്ദുസ്സലാം സഅദി കക്കിടിപ്പുറം</span>
+                <span class="lead-name">റാഷിദ് അസ്‌ഹരി കക്കിടിപ്പുറം</span>
+            </div>
+        </div>
+
+        <div class="stats-box">
+            <div style="font-size:12px; font-weight:700; color:#64748B; letter-spacing:1px;">ONLINE COLLECTION</div>
+            <div class="amt-display" id="pubTotal">₹ 0</div>
+            <div class="count-badge"><i class="fas fa-users"></i> <span id="pubCount">0</span> Contributors</div>
+            <button class="btn-main" onclick="openDonate()"><i class="fas fa-hand-holding-heart"></i> Contribute Now</button>
+        </div>
+
+        <div style="padding: 20px;">
+            <h4 style="color:var(--primary); margin-bottom:15px;">Top Contributors</h4>
+            <div id="pubList"></div>
+        </div>
+
+        <div class="footer">
+            <p>പങ്കെടുക്കുക......പുണ്യം നേടുക.....</p>
+            <p style="font-weight:700; color:var(--primary);">ദലാലുസ്സുന്ന സ്റ്റുഡൻസ് അസോസിയേഷൻ {DSSA}</p>
+            <hr style="border:0; border-top:1px solid #E2E8F0; margin:15px 0;">
+            <p>Organized by <b>Basim Aslam Edayur</b><br>Contact: <b>8547931509 \ 6282925271</b></p>
+        </div>
+    </div>
+
+    <div id="staffView">
+        <div class="staff-nav">
+            <span style="font-weight:700; color:var(--primary);">DSSA Staff</span>
+            <div onclick="logout()" style="color:#EF4444; font-weight:700; font-size:12px; cursor:pointer;">LOGOUT</div>
+        </div>
+
+        <div class="top-hero">
+            <i class="fas fa-crown crown-anim"></i>
+            <div class="top-label">STAR OF THE MONTH</div>
+            <div class="top-name" id="topStudName">Not Set</div>
+            <div class="top-val" id="topStudAmt">₹ 0</div>
+        </div>
+
+        <div class="bal-card">
+            <div><small>COLLECTED</small><div class="bal-val" id="stfCredit">₹0</div></div>
+            <div><small>EXPENSE</small><div class="bal-val" id="stfDebit">₹0</div></div>
+            <div><small>BALANCE</small><div class="bal-val" id="stfBal">₹0</div></div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab-btn active" onclick="switchTab('collect')">Collection</div>
+            <div class="tab-btn" onclick="switchTab('expense')">Expense</div>
+            <div class="tab-btn" onclick="switchTab('students')">Students</div>
+            <div class="tab-btn" onclick="switchTab('settings')">Settings</div>
+        </div>
+
+        <div id="tab-collect" class="form-area show">
+            <h4 style="margin-top:0;">Student Collection</h4>
+            <select id="cStudent" class="inp"></select>
+            <input type="text" id="cPlace" class="inp" placeholder="Place / Details">
+            
+            <div class="calc-wrapper">
+                <input type="number" id="cAmount" class="inp" placeholder="Amount">
+                <div class="calc-btn-icon" onclick="openCalc()"><i class="fas fa-calculator"></i></div>
+            </div>
+
+            <button class="btn-main" onclick="saveTx('credit')" style="background:#10B981; box-shadow:none;">SAVE</button>
+        </div>
+
+        <div id="tab-expense" class="form-area">
+            <h4 style="margin-top:0; color:red;">Add Expense</h4>
+            <select id="eStudent" class="inp"></select>
+            <input type="text" id="eReason" class="inp" placeholder="Reason">
+            <input type="number" id="eAmount" class="inp" placeholder="Amount">
+            <button class="btn-main" onclick="saveTx('debit')" style="background:#EF4444; box-shadow:none;">ADD EXPENSE</button>
+        </div>
+
+        <div id="tab-students" class="form-area">
+            <div style="display:flex; gap:10px;">
+                <input type="text" id="newStud" class="inp" placeholder="New Name">
+                <button onclick="addStudent()" style="background:var(--primary); color:white; border:none; border-radius:10px; width:50px;">+</button>
+            </div>
+            <div id="studListDisplay"></div>
+        </div>
+
+        <div id="tab-settings" class="form-area">
+            <button class="btn-main" onclick="generatePDF()" style="background:#4F46E5; box-shadow:none;">Download Report</button>
+            <button class="btn-main" onclick="resetData()" style="background:#333; margin-top:10px; box-shadow:none;">Reset Data</button>
+        </div>
+    </div>
+
+    <div id="calcModal">
+        <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+            <h3 style="margin:0;">Calculator</h3>
+            <div onclick="closeCalc()" style="padding:10px; cursor:pointer;"><i class="fas fa-times"></i></div>
+        </div>
+        <div class="calc-screen" id="calcDisp">0</div>
+        <div class="calc-grid">
+            <div class="c-btn" onclick="cIn('7')">7</div><div class="c-btn" onclick="cIn('8')">8</div><div class="c-btn" onclick="cIn('9')">9</div><div class="c-btn c-op" onclick="cIn('/')">/</div>
+            <div class="c-btn" onclick="cIn('4')">4</div><div class="c-btn" onclick="cIn('5')">5</div><div class="c-btn" onclick="cIn('6')">6</div><div class="c-btn c-op" onclick="cIn('*')">x</div>
+            <div class="c-btn" onclick="cIn('1')">1</div><div class="c-btn" onclick="cIn('2')">2</div><div class="c-btn" onclick="cIn('3')">3</div><div class="c-btn c-op" onclick="cIn('-')">-</div>
+            <div class="c-btn" onclick="cIn('C')">C</div><div class="c-btn" onclick="cIn('0')">0</div><div class="c-btn c-op" onclick="cIn('+')">+</div><div class="c-btn c-eq" onclick="cEq()">USE</div>
+        </div>
+    </div>
+
+    <div id="donateModal" class="modal">
+        <div class="modal-box">
+            <div style="display:flex; justify-content:space-between; margin-bottom:15px;">
+                <h3 style="margin:0;">Make a Donation</h3>
+                <i class="fas fa-times" onclick="closeModal('donateModal')" style="cursor:pointer; color:#999;"></i>
+            </div>
+            <div id="donateStep1">
+                <input type="text" id="dName" class="inp" placeholder="Your Name *">
+                <input type="tel" id="dPhone" class="inp" placeholder="Mobile Number">
+                <input type="number" id="dAmount" class="inp" placeholder="Amount (₹) *">
+                <button class="btn-main" onclick="goToQR()">Proceed to Pay</button>
+            </div>
+            <div id="donateStep2" class="step-hidden">
+                <p style="font-size:14px; color:#666;">Scan QR to Pay <b>₹<span id="qrAmtDisplay">0</span></b></p>
+                <div class="qr-container">
+                    <img src="qr.jpg" alt="UPI QR" class="qr-img" onerror="this.src='https://via.placeholder.com/200?text=QR+Image+Missing'">
+                    <div style="font-family:monospace; background:#E2E8F0; padding:5px; border-radius:5px; margin-top:10px; font-size:11px;">hanlalamk10-1@okicici</div>
+                </div>
+                <button class="btn-main" onclick="openUPIApp()" style="margin-top:10px;">Open UPI App</button>
+                <button onclick="finishPayment()" style="background:none; border:none; color:#10B981; font-weight:700; margin-top:15px; padding:10px;">I have made the payment</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="receiptModal" class="modal">
+        <div class="modal-box">
+            <i class="fas fa-check-circle" style="color:#10B981; font-size:40px; margin-bottom:15px;"></i>
+            <h2 style="color:var(--primary); margin:0;">Jazakallah!</h2>
+            <div style="background:#F1F5F9; padding:15px; border-radius:15px; margin:20px 0; text-align:left;">
+                <div style="display:flex; justify-content:space-between; margin-bottom:5px;"><span style="color:#64748B;">Name</span><b id="rName">User</b></div>
+                <div style="display:flex; justify-content:space-between;"><span style="color:#64748B;">Amount</span><b id="rAmount" style="color:var(--primary)">₹0</b></div>
+            </div>
+            <button class="btn-main" onclick="downloadReceipt()">Download Receipt</button>
+            <p onclick="closeModal('receiptModal')" style="margin-top:15px; color:#999; cursor:pointer;">Close</p>
+        </div>
+    </div>
+
+    <div id="loginModal" class="modal">
+        <div class="modal-box">
+            <h3>Staff Access</h3>
+            <input type="password" id="pinInput" class="inp" placeholder="Password" style="text-align:center; margin:20px 0;">
+            <button class="btn-main" onclick="checkLogin()">LOGIN</button>
+            <p onclick="closeModal('loginModal')" style="margin-top:15px; color:#999; cursor:pointer;">Cancel</p>
+        </div>
+    </div>
+
+    <script>
+        const UPI_ID = "hanlalamk10-1@okicici";
+        const PASS = "DSSAFUND786";
+
+        let students = JSON.parse(localStorage.getItem('dssa_v12_studs')) || ["General Fund"];
+        let staffTxs = JSON.parse(localStorage.getItem('dssa_v12_stf')) || [];
+        let onlineTxs = JSON.parse(localStorage.getItem('dssa_v12_onl')) || [];
+
+        window.onload = () => { updatePublicUI(); loadStuds(); };
+
+        // --- PUBLIC ---
+        function updatePublicUI() {
+            const total = onlineTxs.reduce((s,t)=>s+t.a,0);
+            document.getElementById('pubTotal').innerText = '₹ ' + total.toLocaleString();
+            document.getElementById('pubCount').innerText = onlineTxs.length;
+            
+            const list = document.getElementById('pubList');
+            list.innerHTML = '';
+            const map = {}; onlineTxs.forEach(t => map[t.n] = (map[t.n]||0) + t.a);
+            const sorted = Object.keys(map).map(k=>({n:k, v:map[k]})).sort((a,b)=>b.v-a.v).slice(0,5);
+
+            if(sorted.length===0) list.innerHTML = '<div style="text-align:center;color:#999;font-size:12px;">No contributions yet</div>';
+            sorted.forEach((item, i) => {
+                let icon = i===0 ? '🥇' : (i===1 ? '🥈' : (i===2 ? '🥉' : `#${i+1}`));
+                let cls = i===0 ? 'rank-1' : '';
+                list.innerHTML += `<div class="rank-row ${cls}"><div style="display:flex;align-items:center;gap:10px;"><div class="rank-icon">${icon}</div><b>${item.n}</b></div><b style="color:var(--primary)">₹${item.v}</b></div>`;
+            });
+        }
+
+        // --- STAFF & TOP PERFORMER LOGIC ---
+        function updateStaffUI() {
+            const inc = staffTxs.filter(t=>t.type==='credit').reduce((s,t)=>s+t.a,0);
+            const exp = staffTxs.filter(t=>t.type==='debit').reduce((s,t)=>s+t.a,0);
+            document.getElementById('stfCredit').innerText='₹'+inc;
+            document.getElementById('stfDebit').innerText='₹'+exp;
+            document.getElementById('stfBal').innerText='₹'+(inc-exp);
+
+            // Calculate Top Performer
+            const smap = {};
+            staffTxs.forEach(t => { if(t.type === 'credit') smap[t.n] = (smap[t.n] || 0) + t.a; });
+            
+            let topName = "Not Set";
+            let topAmt = 0;
+            
+            for(let name in smap) {
+                if(smap[name] > topAmt) {
+                    topAmt = smap[name];
+                    topName = name;
+                }
+            }
+            
+            document.getElementById('topStudName').innerText = topName;
+            document.getElementById('topStudAmt').innerText = '₹ ' + topAmt.toLocaleString();
+        }
+
+        // --- DONATION & QR ---
+        function openDonate() { document.getElementById('donateModal').style.display='flex'; document.getElementById('donateStep1').style.display='block'; document.getElementById('donateStep2').style.display='none'; }
+        function goToQR() {
+            const n=document.getElementById('dName').value, a=document.getElementById('dAmount').value;
+            if(!n || !a) return alert("Fill details");
+            document.getElementById('qrAmtDisplay').innerText=a;
+            document.getElementById('donateStep1').style.display='none';
+            document.getElementById('donateStep2').style.display='block';
+        }
+        function openUPIApp() {
+            const a=document.getElementById('dAmount').value;
+            window.location.href=`upi://pay?pa=${UPI_ID}&pn=DSSA_Majlis&am=${a}&cu=INR`;
+        }
+        function finishPayment() {
+            const n=document.getElementById('dName').value, a=document.getElementById('dAmount').value, p=document.getElementById('dPhone').value;
+            onlineTxs.push({id:Date.now(), n, p, a:parseFloat(a), d:new Date().toLocaleDateString()});
+            localStorage.setItem('dssa_v12_onl', JSON.stringify(onlineTxs));
+            updatePublicUI(); closeModal('donateModal');
+            document.getElementById('rName').innerText=n; document.getElementById('rAmount').innerText='₹'+a;
+            document.getElementById('receiptModal').style.display='flex';
+        }
+        function downloadReceipt() {
+            const n=document.getElementById('rName').innerText;
+            document.title=`Receipt_${n}`; window.print(); setTimeout(()=>document.title="DSSA MAJLIS",1000);
+        }
+
+        // --- STAFF UTILS ---
+        function checkLogin() {
+            if(document.getElementById('pinInput').value===PASS){
+                closeModal('loginModal'); document.getElementById('pinInput').value='';
+                document.getElementById('publicView').style.display='none';
+                document.getElementById('staffView').style.display='block';
+                updateStaffUI();
+            } else alert('Wrong Password');
+        }
+        function logout() { document.getElementById('staffView').style.display='none'; document.getElementById('publicView').style.display='block'; }
+        function switchTab(id) {
+            document.querySelectorAll('.form-area').forEach(e=>e.classList.remove('show'));
+            document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+            document.getElementById('tab-'+id).classList.add('show');
+            event.target.classList.add('active');
+        }
+        function addStudent() {
+            const n=document.getElementById('newStud').value;
+            if(n){ students.push(n); localStorage.setItem('dssa_v12_studs', JSON.stringify(students)); loadStuds(); document.getElementById('newStud').value=''; alert('Added'); }
+        }
+        function loadStuds() {
+            const h=students.map(s=>`<option value="${s}">${s}</option>`).join('');
+            document.getElementById('cStudent').innerHTML=h; document.getElementById('eStudent').innerHTML=h;
+            document.getElementById('studListDisplay').innerHTML=students.map(s=>`<div style="padding:10px;background:white;margin-bottom:5px;border-radius:8px;">${s}</div>`).join('');
+        }
+        function saveTx(type) {
+            let n, d, a;
+            if(type==='credit'){ n=document.getElementById('cStudent').value; d=document.getElementById('cPlace').value; a=document.getElementById('cAmount').value; }
+            else { n=document.getElementById('eStudent').value; d=document.getElementById('eReason').value; a=document.getElementById('eAmount').value; }
+            if(!n || !a) return;
+            staffTxs.push({id:Date.now(), type, n, d, a:parseFloat(a), date:new Date().toLocaleDateString()});
+            localStorage.setItem('dssa_v12_stf', JSON.stringify(staffTxs));
+            alert('Saved'); document.querySelectorAll('input').forEach(i=>i.value=''); updateStaffUI();
+        }
+        function generatePDF() {
+            const w=window.open('','','width=800,height=600');
+            let r=staffTxs.map(t=>`<tr><td>${t.date}</td><td>${t.n}</td><td>${t.d||'-'}</td><td>${t.type}</td><td>${t.a}</td></tr>`).join('');
+            w.document.write(`<center><h2>REPORT</h2></center><table border="1" width="100%"><tr><th>Date</th><th>Name</th><th>Desc</th><th>Type</th><th>Amt</th></tr>${r}</table>`);
+            w.print();
+        }
+        function resetData() { if(confirm("Delete All?")){ localStorage.clear(); location.reload(); } }
+
+        // --- CALCULATOR ---
+        let cExp="";
+        function openCalc(){ document.getElementById('calcModal').classList.add('open'); }
+        function closeCalc(){ document.getElementById('calcModal').classList.remove('open'); }
+        function cIn(v){ if(v==='C') cExp=""; else cExp+=v; document.getElementById('calcDisp').innerText=cExp||"0"; }
+        function cEq(){ try{ document.getElementById('cAmount').value=eval(cExp); closeCalc(); cExp=""; document.getElementById('calcDisp').innerText="0"; }catch{cExp="";} }
+
+        function closeModal(id) { document.getElementById(id).style.display='none'; }
+        function openModal(id) { document.getElementById(id).style.display='flex'; }
+
+    </script>
+</body>
+</html>
